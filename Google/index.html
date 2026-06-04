@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>SEARCH</title>
+
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <style>
+
+        .top-links{
+            position: absolute;
+            top: 20px;
+            right: 30px;
+        }
+
+        .top-links a{
+            text-decoration: none;
+            color: #1a73e8;
+            font-size: 14px;
+            margin: 10px;
+        }
+
+        .top-links a:hover{
+            text-decoration: underline;
+        }
+
+        body{
+            font-family: Arial, sans-serif;
+            margin-top: 150px;
+        }
+
+        .container{
+            text-align: center;
+        }
+
+        .logo{
+            font-size: 90px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .blue{
+            color: #4285F4;
+        }
+
+        .red{
+            color: #EA4335;
+        }
+
+        .yellow{
+            color: #FBBC05;
+        }
+
+        .green{
+            color: #34A853;
+        }
+
+        .search-container{
+            position: relative;
+            width: 500px;
+            margin: 0 auto;
+        }
+
+        .search-bar{
+            width: 100%;
+            height: 45px;
+            border: 1px solid #dcdcdc;
+            border-radius: 25px;
+            padding-left: 45px;
+            padding-right: 45px;
+            font-size: 16px;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        .search-bar:focus{
+            box-shadow: 0 1px 6px rgba(32,33,36,.28);
+        }
+
+        .search-btn{
+            position: absolute;
+            left: 12px;
+            top: 10px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .search-icon{
+            color: gray;
+            font-size: 22px;
+        }
+
+        .mic-icon{
+            position: absolute;
+            right: 15px;
+            top: 10px;
+            color: #4285F4;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .buttons{
+            margin-top: 20px;
+        }
+
+        .buttons button{
+            padding: 10px 20px;
+            margin: 0 5px;
+            border: 1px solid #dcdcdc;
+            cursor: pointer;
+            border-radius: 4px;
+            background-color: white;
+        }
+
+        .buttons button:hover{
+            border: 1px solid gray;
+        }
+
+        
+
+        .voice-popup{
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.97);
+            z-index: 1000;
+        }
+
+        .popup-content{
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .popup-content h2{
+            font-size: 40px;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        .popup-content p{
+            font-size: 18px;
+            color: gray;
+        }
+
+        .popup-mic{
+            font-size: 120px;
+            color: #4285F4;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse{
+            0%{
+                transform: scale(1);
+            }
+
+            50%{
+                transform: scale(1.2);
+            }
+
+            100%{
+                transform: scale(1);
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="top-links">
+        <a href="image.html">Images</a>
+        <a href="advance search.html">Advanced Search</a>
+    </div>
+
+    <div class="container">
+
+        <h1 class="logo">
+            <span class="blue">G</span>
+            <span class="red">o</span>
+            <span class="yellow">o</span>
+            <span class="blue">g</span>
+            <span class="green">l</span>
+            <span class="red">e</span>
+        </h1>
+
+        <form action="https://www.google.com/search" method="GET">
+
+            <div class="search-container">
+
+                <button type="submit" class="search-btn">
+                    <span class="material-icons search-icon">
+                        search
+                    </span>
+                </button>
+
+                <input
+                    type="text"
+                    class="search-bar"
+                    id="searchInput"
+                    name="q"
+                    placeholder="Search Google"
+                    autocomplete="off"
+                >
+
+                <span class="material-icons mic-icon" onclick="startListening()">
+                    mic
+                </span>
+
+            </div>
+
+            <div class="buttons">
+
+                <button type="submit">
+                    Google Search
+                </button>
+
+                <button
+                    type="submit"
+                    name="btnI"
+                    value="I">
+                    I'm Feeling Lucky
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    
+
+    <div id="voicePopup" class="voice-popup">
+        <div class="popup-content">
+
+            <h2>Listening...</h2>
+
+            <span class="material-icons popup-mic">
+                mic
+            </span>
+
+            <p>Speak now</p>
+
+        </div>
+    </div>
+
+    <script>
+
+        function startListening() {
+
+            const SpeechRecognition =
+                window.SpeechRecognition ||
+                window.webkitSpeechRecognition;
+
+            if (!SpeechRecognition) {
+                alert("Speech recognition is not supported in this browser.");
+                return;
+            }
+
+            document.getElementById("voicePopup").style.display = "block";
+
+            const recognition = new SpeechRecognition();
+
+            recognition.lang = "en-US";
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.start();
+
+            recognition.onresult = function(event) {
+
+                const transcript =
+                    event.results[0][0].transcript;
+
+                document.getElementById("searchInput").value =
+                    transcript;
+
+                document.getElementById("voicePopup").style.display = "none";
+
+                document.querySelector("form").submit();
+            };
+
+            recognition.onerror = function(event) {
+
+                document.getElementById("voicePopup").style.display = "none";
+
+                console.log(event.error);
+            };
+
+            recognition.onend = function() {
+
+                document.getElementById("voicePopup").style.display = "none";
+            };
+
+        }
+
+    </script>
+
+</body>
+</html>
